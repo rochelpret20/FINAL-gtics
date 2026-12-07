@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registrar préstamo</title>
+  <link rel="stylesheet" th:href="@{/estilo.css}">
+</head>
+<body>
+<main>
+  <a th:href="@{/prestamos}">Volver a préstamos</a>
+  <h1>Registrar préstamo</h1>
+  <form class="panel formulario" method="post" th:action="@{/prestamos/nuevo}" th:object="${datos}">
+    <label for="codigo">Código de préstamo</label>
+    <input th:field="*{codigo}" maxlength="12" placeholder="PR01" required>
+    <small class="error" th:errors="*{codigo}"></small>
+    <label for="responsable">Responsable</label>
+    <input th:field="*{responsable}" maxlength="80" required>
+    <small class="error" th:errors="*{responsable}"></small>
+    <label for="correo">Correo</label>
+    <input type="email" th:field="*{correo}" maxlength="120" required>
+    <small class="error" th:errors="*{correo}"></small>
+    <label for="equipoCodigo">Equipo</label>
+    <select th:field="*{equipoCodigo}" required>
+      <option value="">Selecciona</option>
+      <option th:each="e : ${equipos}" th:value="${e.codigo}" th:text="|${e.nombre} (${e.disponibles} disponibles)|"></option>
+    </select>
+    <small class="error" th:errors="*{equipoCodigo}"></small>
+    <label for="cantidad">Cantidad</label>
+    <input type="number" th:field="*{cantidad}" min="1" max="10" required>
+    <small class="error" th:errors="*{cantidad}"></small>
+    <button>Registrar</button>
+  </form>
+</main>
+</body>
+</html>

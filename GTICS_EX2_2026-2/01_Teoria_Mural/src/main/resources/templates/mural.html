@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mural del campus · GTICS</title>
+  <link rel="stylesheet" th:href="@{/estilo.css}">
+  <script th:src="@{/mural.js}" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <div><p class="kicker">TEL137 · Simulacro de teoría</p><h1>Mural del campus</h1></div>
+    <form method="post" th:action="@{/logout}">
+      <button class="secundario">Cerrar sesión</button>
+    </form>
+  </header>
+  <p>Sesión de <strong th:text="${usuario}"></strong> · <strong th:text="${editor ? 'Editor' : 'Lector'}"></strong></p>
+  <p th:if="${aviso}" th:text="${aviso}" role="status"></p>
+  <section class="panel">
+    <form id="filtro" th:action="@{/posts}" th:data-url="@{/api/posts}" method="get" class="barra">
+      <label for="titulo">Buscar por título</label>
+      <input name="titulo" id="titulo" maxlength="100" placeholder="Ej. horario">
+      <button>Buscar</button>
+      <a th:if="${editor}" class="boton secundario" th:href="@{/posts/nuevo}">Publicar aviso</a>
+    </form>
+    <p id="estado" role="status"></p>
+    <ul id="posts">
+      <li th:each="post : ${posts}">
+        <h2 th:text="${post.titulo}"></h2>
+        <p th:text="${post.mensaje}"></p>
+        <small th:text="|${post.codigo} · ${post.categoria} · ${post.autor}|"></small>
+      </li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

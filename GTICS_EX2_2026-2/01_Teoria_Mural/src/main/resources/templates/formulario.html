@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publicar aviso</title>
+  <link rel="stylesheet" th:href="@{/estilo.css}">
+</head>
+<body>
+<main>
+  <a th:href="@{/posts}">Volver al mural</a>
+  <h1>Publicar aviso</h1>
+  <form class="panel formulario" method="post" th:action="@{/posts/nuevo}" th:object="${datos}">
+    <label for="codigo">Código público</label>
+    <input th:field="*{codigo}" placeholder="AV03" maxlength="12" required>
+    <small class="error" th:if="${#fields.hasErrors('codigo')}" th:errors="*{codigo}"></small>
+    <label for="titulo">Título</label>
+    <input th:field="*{titulo}" maxlength="100" required>
+    <small class="error" th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}"></small>
+    <label for="mensaje">Mensaje</label>
+    <textarea th:field="*{mensaje}" maxlength="500" rows="4" required></textarea>
+    <small class="error" th:if="${#fields.hasErrors('mensaje')}" th:errors="*{mensaje}"></small>
+    <label for="categoriaId">Categoría</label>
+    <select th:field="*{categoriaId}" required>
+      <option value="">Selecciona</option>
+      <option th:each="categoria : ${categorias}" th:value="${categoria.id}" th:text="${categoria.nombre}"></option>
+    </select>
+    <small class="error" th:if="${#fields.hasErrors('categoriaId')}" th:errors="*{categoriaId}"></small>
+    <button>Publicar</button>
+  </form>
+</main>
+</body>
+</html>

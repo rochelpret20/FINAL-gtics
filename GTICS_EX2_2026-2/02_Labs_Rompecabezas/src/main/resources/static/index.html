@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rompecabezas · GTICS</title>
+  <link rel="stylesheet" href="/estilo.css">
+  <script src="/puzzle.js" defer></script>
+</head>
+<body>
+<main>
+  <p class="kicker">TEL137 · Simulacro de laboratorios</p>
+  <h1>Rompecabezas de la costa</h1>
+  <p>Desliza una ficha contigua al espacio vacío hasta reconstruir la imagen. Los números indican la posición final.</p>
+  <form id="inicio">
+    <label for="lado">Tamaño</label>
+    <select id="lado" name="lado">
+      <option value="3">3 × 3</option><option value="4">4 × 4</option><option value="5">5 × 5</option>
+    </select>
+    <button>Nueva partida</button>
+  </form>
+  <p id="estado" role="status">Elige un tamaño para empezar.</p>
+  <div class="zona">
+    <section aria-label="Tablero del rompecabezas">
+      <p id="contador">Movimientos: 0</p>
+      <div id="tablero" aria-label="Fichas"></div>
+    </section>
+    <aside>
+      <h2>Imagen objetivo</h2>
+      <img src="/costa.png" alt="Sol amarillo sobre una costa de cerros, faro y bote" width="204" height="204">
+      <h2>Últimas jugadas</h2>
+      <ol id="historial"></ol>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

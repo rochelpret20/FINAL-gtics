@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf" th:content="${_csrf.token}">
+  <meta name="csrf-header" th:content="${_csrf.headerName}">
+  <title>Préstamos del laboratorio</title>
+  <link rel="stylesheet" th:href="@{/estilo.css}">
+  <script defer th:src="@{/webjars/jquery/3.7.1/jquery.min.js}"></script>
+  <script defer th:src="@{/prestamos.js}"></script>
+</head>
+<body>
+<main th:data-almacen="${almacen}">
+  <header>
+    <div><p class="kicker">TEL137 · Teoría aplicada</p><h1>Préstamos de equipos</h1></div>
+    <form method="post" th:action="@{/logout}"><button class="secundario">Cerrar sesión</button></form>
+  </header>
+  <p>Sesión de <strong th:text="${usuario}"></strong> · <span th:text="${almacen ? 'Almacén' : 'Consulta'}"></span></p>
+  <p th:if="${aviso}" th:text="${aviso}" role="status"></p>
+  <section class="panel">
+    <div class="barra">
+      <label for="filtro">Estado</label>
+      <select id="filtro" name="estado">
+        <option value="">Todos</option><option value="ACTIVO">Activos</option><option value="DEVUELTO">Devueltos</option>
+      </select>
+      <a th:if="${almacen}" class="boton" th:href="@{/prestamos/nuevo}">Registrar préstamo</a>
+    </div>
+    <p id="estado" role="status"></p>
+    <table>
+      <thead><tr><th>Código</th><th>Responsable</th><th>Equipo</th><th>Cantidad</th><th>Estado</th><th th:if="${almacen}">Acción</th></tr></thead>
+      <tbody id="filas"><tr th:each="p : ${prestamos}">
+        <td th:text="${p.codigo}"></td><td th:text="${p.responsable}"></td>
+        <td th:text="${p.equipo}"></td><td th:text="${p.cantidad}"></td><td th:text="${p.estado}"></td>
+        <td th:if="${almacen}"><button th:if="${p.estado == 'ACTIVO'}" th:data-codigo="${p.codigo}">Devolver</button></td>
+      </tr></tbody>
+    </table>
+  </section>
+  <section class="panel"><h2>Inventario disponible</h2><ul id="inventario"></ul></section>
+</main>
+</body>
+</html>

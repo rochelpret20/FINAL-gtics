@@ -1,0 +1,7 @@
+CREATE DATABASE IF NOT EXISTS gtics_ex2_mural CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE DATABASE IF NOT EXISTS gtics_ex2_puzzle CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE USER IF NOT EXISTS 'gtics_ex2'@'%' IDENTIFIED BY 'gtics_local_practica';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, REFERENCES
+    ON gtics_ex2_mural.* TO 'gtics_ex2'@'%';
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, REFERENCES
+    ON gtics_ex2_puzzle.* TO 'gtics_ex2'@'%';

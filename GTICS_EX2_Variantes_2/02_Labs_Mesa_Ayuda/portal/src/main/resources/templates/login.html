@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión · Práctica TEL137</title>
+  <link rel="stylesheet" th:href="@{/estilo.css}">
+</head>
+<body>
+<main>
+  <p class="kicker">TEL137 · Práctica EX2</p>
+  <h1>Iniciar sesión</h1>
+  <form class="panel formulario" method="post" th:action="@{/login}">
+    <p class="error" role="alert" th:if="${param.error}">Usuario o contraseña incorrectos.</p>
+    <p role="status" th:if="${param.logout}">Sesión cerrada.</p>
+    <label for="username">Usuario</label>
+    <input id="username" name="username" autocomplete="username" required>
+    <label for="password">Contraseña</label>
+    <input type="password" id="password" name="password" autocomplete="current-password" required>
+    <button>Entrar</button>
+  </form>
+  <p>Usuarios de prueba: <b>solicitante</b> / <code>solicitante-local</code> ·
+     <b>tecnico</b> / <code>tecnico-local</code></p>
+</main>
+</body>
+</html>

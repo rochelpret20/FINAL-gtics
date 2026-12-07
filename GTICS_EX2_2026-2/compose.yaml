@@ -1,0 +1,18 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: gtics_root_local_practica
+    ports:
+      - "127.0.0.1:33379:3306"
+    volumes:
+      - datos-ex2:/var/lib/mysql
+      - ./mysql/00-bases.sql:/docker-entrypoint-initdb.d/00-bases.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  datos-ex2:

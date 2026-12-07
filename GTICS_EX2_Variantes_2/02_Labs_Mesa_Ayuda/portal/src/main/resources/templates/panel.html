@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf" th:content="${_csrf.token}">
+  <meta name="csrf-header" th:content="${_csrf.headerName}">
+  <title>Mesa de ayuda del campus</title>
+  <link rel="stylesheet" th:href="@{/estilo.css}">
+  <script defer th:src="@{/webjars/jquery/3.7.1/jquery.min.js}"></script>
+  <script defer th:src="@{/mesa.js}"></script>
+</head>
+<body>
+<main th:data-tecnico="${tecnico}">
+  <header>
+    <div><p class="kicker">TEL137 · Laboratorios integrados</p><h1>Mesa de ayuda</h1></div>
+    <form method="post" th:action="@{/logout}"><button class="secundario">Cerrar sesión</button></form>
+  </header>
+  <p>Sesión de <b th:text="${usuario}"></b> · <span th:text="${tecnico ? 'Técnico' : 'Solicitante'}"></span></p>
+  <div class="columnas">
+    <section class="panel">
+      <h2>Registrar incidencia</h2>
+      <form id="alta" class="formulario">
+        <label for="codigo">Código</label>
+        <input name="codigo" id="codigo" placeholder="RED1" pattern="[A-Z0-9]{4,12}" maxlength="12" required>
+        <label for="titulo">Título</label>
+        <input name="titulo" id="titulo" maxlength="100" required>
+        <label for="descripcion">Descripción</label>
+        <textarea name="descripcion" id="descripcion" rows="3" maxlength="500" required></textarea>
+        <button>Registrar</button>
+      </form>
+    </section>
+    <section class="panel">
+      <div class="barra">
+        <label for="filtro">Estado</label>
+        <select id="filtro">
+          <option value="">Todos</option>
+          <option value="ABIERTA">Abierta</option>
+          <option value="EN_ATENCION">En atención</option>
+          <option value="RESUELTA">Resuelta</option>
+        </select>
+      </div>
+      <p id="mensaje" role="status"></p>
+      <ul id="lista"></ul>
+      <h2 id="historial-titulo">Historial</h2>
+      <ol id="historial" aria-labelledby="historial-titulo"></ol>
+    </section>
+  </div>
+</main>
+</body>
+</html>
